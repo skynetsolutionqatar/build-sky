@@ -36,10 +36,10 @@ The photos and videos are local.
 
 ## Before going live
 
-- [ ] Confirm the phone, WhatsApp and address are real.
-- [ ] Replace `tenders@almahamaterials.qa` (old name, appears twice) with your real Sky address.
-- [ ] Confirm the WhatsApp number in `assets/js/shop.js`. The form and BOQ list open a chat with it;
-      nothing is delivered until the visitor presses send.
+- [ ] **Replace the dummy contacts.** `+974 0000 0000` and `tenders@example.com` are placeholders.
+      Change them in `index.html`, and set `WHATSAPP` in `assets/js/shop.js`. Until then, calls and
+      WhatsApp enquiries go nowhere.
+- [ ] Confirm the street address and P.O. Box.
 - [ ] Add the Arabic version. The `العربية` switch is visual only.
 - [ ] Add a catalogue PDF if you want a direct download ("Request Full Catalogue" fills in the form).
 - [ ] Replace the representative photos with your own products, yard and fleet.
