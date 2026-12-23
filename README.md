@@ -1,6 +1,6 @@
 # Build Sky Building Materials W.L.L. — website
 
-A one-page B2B site: video hero, product sliders, search, a BOQ list and an enquiry form.
+A one-page B2B site: hero slider, scroll animations, product grid with search, a BOQ list and an enquiry form.
 It is plain HTML, CSS and JavaScript, so there is no build step.
 
 ## Run it
@@ -11,7 +11,7 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8000   # then visit http://localhost:8000
 ```
 
-An internet connection is needed for Motion and Google Fonts (loaded from CDNs).
+An internet connection is needed for Google Fonts.
 The photos and videos are local.
 
 ## Files
@@ -19,8 +19,8 @@ The photos and videos are local.
 | Path | What it holds |
 | --- | --- |
 | `index.html` | Page markup |
-| `assets/css/styles.css` | Design tokens, glass, shadows, cards, graphics |
-| `assets/js/main.js` | Animations, menu, section highlighting, video controls |
+| `assets/css/styles.css` | Design tokens, layout and animation styles |
+| `assets/js/main.js` | Header, menu, hero slider, scroll effects |
 | `assets/js/shop.js` | BOQ list, product search and filters, enquiry form |
 | `assets/img/`, `assets/video/` | Photos, video posters, MP4 clips |
 | `DESIGN.md` | Design system: colours, type, radius, shadows, motion |
@@ -40,7 +40,8 @@ The photos and videos are local.
       Change them in `index.html`, and set `WHATSAPP` in `assets/js/shop.js`. Until then, calls and
       WhatsApp enquiries go nowhere.
 - [ ] Confirm the street address and P.O. Box.
-- [ ] Add the Arabic version. The `العربية` switch is visual only.
+- [ ] Add an Arabic version if you need one.
+- [ ] **Replace the sample client logos and client stories** with real, approved ones, or remove those two sections.
 - [ ] Add a catalogue PDF if you want a direct download ("Request Full Catalogue" fills in the form).
 - [ ] Replace the representative photos with your own products, yard and fleet.
 - [ ] Confirm you may name the brands shown (Knauf, Qatar Steel, QNCC, Bosch, Jotun, Hepworth).

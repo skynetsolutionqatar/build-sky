@@ -1,18 +1,18 @@
 # Design system
 
-Layout style takes its cue from large corporate sites such as infosys.com: a rounded full-screen
-video hero with a light headline, sliders, centred section titles, image cards with overlapping
-text boxes, one black section and a plain link list. Name, photos and text are Build Sky's.
+Layout style takes its cue from agency sites such as webandcrafts.com: a full-screen slider with a
+"Next" preview, a statement that lights up as you scroll, a pinned section of giant words, square-cornered
+card grids, black and pale sections in turn, and a wide link footer. Name, photos and text are Build Sky's.
 
 | Item | Value |
 | --- | --- |
-| Font | Inter 300 to 700 |
-| Navy / blue / light blue | `#0E1B33` / `#1560D4` / `#8FC1FF` |
-| Pale sections | `#E9EFF8`, `#D4DFEE` |
-| Dark sections | `#07080B`, `#121319` |
-| Radius | 8px; 16px for large panels; pills for navigation and chips |
+| Font | Figtree 300 to 600 |
+| Ink / blue / light blue | `#141414` / `#1560D4` / `#8FC1FF` |
+| Sections | white, `#F4F5F7`, black |
+| Corners | square; round only for orbs, badges and the WhatsApp button |
 
-Motion: hero rise after loading, reveal on scroll, count-up (`data-count`), pointer dot.
-With "reduce motion" on, these stop and videos do not autoplay.
+Motion: hero slides every 7s, content rises on scroll (`data-reveal`), word-by-word highlight,
+pinned words, counting figures, client marquee. With "reduce motion" on, these stop and the pinned
+words stack normally.
 
-The previous glass design is in `backup/v1-glass/`.
+Earlier designs are in `backup/`.

@@ -137,6 +137,7 @@
     // Header turns white over light sections
     const under = dark.some((el) => { const r = el.getBoundingClientRect(); return r.top <= 36 && r.bottom > 36; });
     top.classList.toggle('solid', !under);
+    top.classList.toggle('scrolled', scrollY > innerHeight * 0.7);
     if (reduced) return;
 
     const s = statement.getBoundingClientRect();

@@ -18,6 +18,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.015em;text-wrap:balance;font-weight:4
 h3{font-size:1.3rem}
 .title{font-size:clamp(2.2rem,4.4vw,3.75rem);font-weight:300;margin-bottom:2.5rem}
 .lead{font-size:clamp(1.1rem,1.8vw,1.6rem);font-weight:300;line-height:1.5;max-width:36rem}
+.title+.lead{margin:-1.5rem 0 2.5rem}
 .note{font-size:.78rem;color:var(--mute);margin-top:2rem}
 .tag,.kicker{display:block;font-size:.9rem;color:var(--blue);font-weight:500}
 
@@ -42,6 +43,7 @@ h3{font-size:1.3rem}
 
 /* Header: clear over dark sections, white over light ones */
 .top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:1.75rem;padding:1rem clamp(1rem,6vw,5.4rem);color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+.top.scrolled{background:#000}
 .top.solid{background:#fff;color:var(--ink);box-shadow:0 1px 8px rgb(0 0 0/.08)}
 .brand{font-weight:600;font-size:1.4rem;letter-spacing:-.03em;line-height:1.05;white-space:nowrap}
 .brand small{display:block;font-size:.58rem;font-weight:500;letter-spacing:.08em;opacity:.8}
