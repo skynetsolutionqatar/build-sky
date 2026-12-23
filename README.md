@@ -1,6 +1,6 @@
 # Build Sky Building Materials W.L.L. — website
 
-A one-page B2B site: glass surfaces, photography, background video and scroll animation.
+A one-page B2B site: video hero, product sliders, search, a BOQ list and an enquiry form.
 It is plain HTML, CSS and JavaScript, so there is no build step.
 
 ## Run it
@@ -11,14 +11,14 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8000   # then visit http://localhost:8000
 ```
 
-An internet connection is needed for Tailwind, Motion and Google Fonts (loaded from CDNs).
+An internet connection is needed for Motion and Google Fonts (loaded from CDNs).
 The photos and videos are local.
 
 ## Files
 
 | Path | What it holds |
 | --- | --- |
-| `index.html` | Page markup and the Tailwind theme |
+| `index.html` | Page markup |
 | `assets/css/styles.css` | Design tokens, glass, shadows, cards, graphics |
 | `assets/js/main.js` | Animations, menu, section highlighting, video controls |
 | `assets/js/shop.js` | BOQ list, product search and filters, enquiry form |
@@ -31,7 +31,7 @@ The photos and videos are local.
 
 - **Change a photo:** replace the file in `assets/img/`, keeping its name.
 - **Change a video:** replace `assets/video/<name>.mp4` and `assets/img/poster-<name>.jpg`.
-- **Change colours:** edit `tailwind.config` in `index.html` and `:root` in `styles.css`.
+- **Change colours:** edit `:root` in `styles.css`.
 - **Change text:** edit `index.html` directly.
 
 ## Before going live
@@ -46,5 +46,4 @@ The photos and videos are local.
 - [ ] Confirm you may name the brands shown (Knauf, Qatar Steel, QNCC, Bosch, Jotun, Hepworth).
       The drill photo shows a DeWalt tool on the Bosch card, so replace it first.
 - [ ] Confirm the claims: QCS/BS/EN/ASTM compliance, manufacturer partnerships, 4-hour response.
-- [ ] Compile Tailwind instead of using the Play CDN, which is meant for development.
 - [ ] Compress the videos (about 20 MB in total).
