@@ -41,7 +41,7 @@ The photos and videos are local.
       WhatsApp enquiries go nowhere.
 - [ ] Confirm the street address and P.O. Box.
 - [ ] Add an Arabic version if you need one.
-- [ ] **Replace the sample client logos and client stories** with real, approved ones, or remove those two sections.
+- [ ] Add real, approved client logos or quotes if you want those sections (the old layout is in `backup/v6-agency/`).
 - [ ] Add a catalogue PDF if you want a direct download ("Request Full Catalogue" fills in the form).
 - [ ] Replace the representative photos with your own products, yard and fleet.
 - [ ] Confirm you may name the brands shown (Knauf, Qatar Steel, QNCC, Bosch, Jotun, Hepworth).

@@ -1,18 +1,18 @@
 # Design system
 
-Layout style takes its cue from agency sites such as webandcrafts.com: a full-screen slider with a
-"Next" preview, a statement that lights up as you scroll, a pinned section of giant words, square-cornered
-card grids, black and pale sections in turn, and a wide link footer. Name, photos and text are Build Sky's.
+A trade supplier's site: sturdy condensed headings, industrial navy with safety amber, products near
+the top, and a quote button always in reach.
 
 | Item | Value |
 | --- | --- |
-| Font | Figtree 300 to 600 |
-| Ink / blue / light blue | `#141414` / `#1560D4` / `#8FC1FF` |
-| Sections | white, `#F4F5F7`, black |
-| Corners | square; round only for orbs, badges and the WhatsApp button |
+| Headings / text | Barlow Condensed 600-700 / Barlow |
+| Navy / deep navy | `#0F2D52` / `#0A2240` |
+| Safety amber (with deep navy text) / amber on white | `#F5A800` / `#8A5A00` |
+| Grey section / lines | `#F1F4F8` / `#D9E0EA` |
+| Corners | 4 to 8px |
 
-Motion: hero slides every 7s, content rises on scroll (`data-reveal`), word-by-word highlight,
-pinned words, counting figures, client marquee. With "reduce motion" on, these stop and the pinned
-words stack normally.
+Motion: hero slides every 7s, content comes in on scroll (`data-reveal`; category rows slide from
+both sides), counting figures. With "reduce motion" on, these stop.
 
+The sample client logos and client stories were removed until real ones exist (see `backup/v6-agency/`).
 Earlier designs are in `backup/`.

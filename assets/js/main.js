@@ -1,4 +1,4 @@
-// Page behaviour: header, menu, hero slider and the scroll effects. No libraries.
+// Page behaviour: menu, hero slider and the scroll animations. No libraries.
 (() => {
   const $ = (s, root = document) => [...root.querySelectorAll(s)];
   const one = (s, root = document) => root.querySelector(s);
@@ -44,12 +44,10 @@
     elapsed = 0;
     slides.forEach((s, i) => s.classList.toggle('on', i === index));
     bars.forEach((b, i) => b.style.setProperty('--p', i < index ? '100%' : '0%'));
-    const after = slides[(index + 1) % slides.length];
-    one('img', next).src = after.dataset.thumb;
-    one('b', next).textContent = after.dataset.label;
     playActive();
   };
   next.addEventListener('click', () => show(index + 1));
+  one('[data-prev]', hero).addEventListener('click', () => show(index - 1));
   $('.bars button', hero).forEach((b, i) => b.addEventListener('click', () => show(i)));
   const label = () => { pauseBtn.textContent = paused ? 'Play' : 'Pause'; };
   pauseBtn.addEventListener('click', () => { paused = !paused; label(); playActive(); });
@@ -86,7 +84,7 @@
     text();
   });
 
-  // Footer and pillar links apply the matching product filter
+  // Category and footer links apply the matching product filter
   $('[data-jump]').forEach((a) => a.addEventListener('click', () => one(`[data-filter="${a.dataset.jump}"]`).click()));
 
   // ---------- Reveal on scroll, staggered across a row ----------
@@ -115,55 +113,4 @@
   }, { threshold: 0.6 });
   if (!reduced) $('[data-count]').forEach((el) => { el.textContent = '0'; count.observe(el); });
 
-  // ---------- Scroll-linked effects ----------
-  const top = one('.top');
-  const dark = $('.dk');
-  const statement = one('[data-fill]');
-  const pinned = one('.words');
-  const words = $('.word', pinned);
-
-  if (!reduced) {
-    statement.innerHTML = statement.textContent.trim().split(/\s+/).map((w) => `<span>${w}</span>`).join(' ');
-    document.documentElement.classList.add('pinned');
-    // Keyboard users: bring a focused word into view
-    words.forEach((word, i) => word.addEventListener('focusin', () => {
-      const travel = pinned.offsetHeight - innerHeight;
-      scrollTo({ top: pinned.offsetTop + travel * ((i + 0.5) / words.length) });
-    }));
-  }
-  const lit = $('span', statement);
-
-  const update = () => {
-    // Header turns white over light sections
-    const under = dark.some((el) => { const r = el.getBoundingClientRect(); return r.top <= 36 && r.bottom > 36; });
-    top.classList.toggle('solid', !under);
-    top.classList.toggle('scrolled', scrollY > innerHeight * 0.7);
-    if (reduced) return;
-
-    const s = statement.getBoundingClientRect();
-    const read = clamp((innerHeight * 0.85 - s.top) / (s.height + innerHeight * 0.35));
-    lit.forEach((w, i) => w.classList.toggle('lit', i < read * lit.length));
-
-    const r = pinned.getBoundingClientRect();
-    const at = clamp(-r.top / (r.height - innerHeight)) * words.length;
-    words.forEach((word, i) => {
-      let d = at - (i + 0.5); // 0 when this word is centred
-      if (i === 0) d = Math.max(d, 0);
-      if (i === words.length - 1) d = Math.min(d, 0);
-      const away = clamp((Math.abs(d) - 0.3) / 0.25);
-      word.style.opacity = 1 - away;
-      word.style.filter = `blur(${away * 14}px)`;
-      word.style.transform = `translateY(${-d * 80}px)`;
-      word.style.pointerEvents = away < 0.5 ? 'auto' : 'none';
-    });
-  };
-  let queued = false;
-  const schedule = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => { queued = false; update(); });
-  };
-  addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', schedule);
-  update();
 })();
